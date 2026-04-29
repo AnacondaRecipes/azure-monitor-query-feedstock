@@ -1,0 +1,49 @@
+{% set name = "azure-monitor-query" %}
+{% set version = "1.2.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.zip
+  sha256: 2c57432443f203069e64e500c7e958ca31650f641950515ffe65555ba134c371
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  skip: true  # [py<37]
+
+requirements:
+  host:
+    - setuptools
+    - wheel
+    - python
+    - pip
+  run:
+    - python
+    - azure-core >=1.24.0,<2.0.0
+    - isodate >=0.6.0
+    - typing-extensions >=4.0.1
+
+test:
+  imports:
+    - azure.monitor.query
+  requires:
+    - pip
+  commands:
+    - pip check
+
+about:
+  home: https://github.com/Azure/azure-sdk-for-python
+  summary: Microsoft Azure Monitor Query Client Library for Python
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  description: Microsoft Azure Monitor Query Client Library for Python
+  dev_url: https://github.com/Azure/azure-sdk-for-python
+  doc_url: https://github.com/Azure/azure-sdk-for-python
+
+extra:
+  recipe-maintainers:
+    - janjagusch
